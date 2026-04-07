@@ -92,7 +92,7 @@ class BookInstance(models.Model):
 
     def __str__(self):
         """String for representing the Model object."""
-        return f'{self.id} ({self.book.title})'
+        return f'{self.book.title}( by {self.book.author})'
 
 
 class Author(models.Model):
@@ -112,3 +112,16 @@ class Author(models.Model):
     def __str__(self):
         """String for representing the Model object."""
         return f'{self.last_name}, {self.first_name}'
+
+class Language(models.Model):
+    """Model representing a Language"""
+    language = models.CharField(
+        max_length=200,
+        help_text="Enter the book's natural language (e.g. English, Farsi etc.)"
+    )
+    class Meta:
+        ordering = ['language']
+
+    def __str__(self):
+        """String for representing the Model object."""
+        return self.language
