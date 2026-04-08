@@ -2,13 +2,13 @@ from django.shortcuts import render
 from .models import Book, Author, BookInstance, Genre, Language
 from django.views import generic 
 
-
+#Book detailed view 
 class BookDetailView(generic.DetailView):
     model = Book
 
 class BookListView(generic.ListView):
     model = Book
-
+#Author detailed view 
 class AuthorDetailView(generic.DetailView):
     model = Author
 
