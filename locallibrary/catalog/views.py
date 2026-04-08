@@ -18,7 +18,7 @@ class AuthorListView(generic.ListView):
 def index(request):
     """View function for home page of site."""
 
-    # Generate counts of some of the main objects
+    # 1. Generate counts of the main objects (This is where num_books is defined)
     num_books = Book.objects.all().count()
     num_instances = BookInstance.objects.all().count()
 
@@ -30,19 +30,20 @@ def index(request):
 
     #The all genres count
     num_genres = Genre.objects.count()
+        # 2. Session logic (Step 7 specific)
+    num_visits = request.session.get('num_visits', 0)
+    request.session['num_visits'] = num_visits + 1
 
     context = {
         'num_books': num_books,
         'num_instances': num_instances,
         'num_instances_available': num_instances_available,
         'num_authors': num_authors,
-        'num_genres': num_genres
+        'num_genres': num_genres,
+        'num_visits': num_visits,
     }
+        
 
     # Render the HTML template index.html with the data in the context variable
     return render(request, 'index.html', context=context)
-# Create your views here.
-#def index(request):
- #   return render(request, 'index.html')
 
-    #function for index, every function you need to put request. That's all we sent to the function 
