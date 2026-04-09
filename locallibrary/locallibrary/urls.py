@@ -27,4 +27,5 @@ urlpatterns = [
     # The static method returns another list of paths. We are combining 
     # the lists using the '+' operator
     # ex: [list1] + [list2] --> [list1,list2]
+    path('accounts/', include('django.contrib.auth.urls')),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
